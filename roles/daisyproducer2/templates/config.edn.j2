@@ -1,5 +1,19 @@
 {:port 3000
 
+ ;; how the users reach the app, used for links in mails
+ :base-url "https://{% if ansible_host == 'xmlp01' %}xmlp{% else %}{{ ansible_host }}{% endif %}.sbszh.ch"
+
+ ;; how to send mails, e.g. when the image descriptions are done
+ :mail-host "{{ mail_host }}"
+ :mail-sender "{{ mail_sender }}@{{ ansible_host }}"
+ :mail-prefix "{{ mail_prefix }}"
+
+ ;; the local LLM (OpenAI compatible API) that describes the images
+ :image-descriptions {:url "http://eisenlord.sbszh.ch:8080/v1"
+                      :model "gemma4-26b-a4b-q3km-thinking"
+                      :timeout-ms 1200000
+                      :max-tokens 10000}
+
  :database-url "mysql://db.sbszh.ch:3309/{{ daisyproducer_db_name }}?user={{ daisyproducer_db_user }}&password={{ daisyproducer_db_password }}"
 
  :document-root "/srv/{{ ansible_host }}.sbszh.ch/daisyproducer/daisyproducer/archive/"
